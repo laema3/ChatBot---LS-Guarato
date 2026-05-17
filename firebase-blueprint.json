@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "ATTENDANT_TOTAL", "ATTENDANT_LIMITED"] },
+        "sector": { "type": "string" },
+        "online": { "type": "boolean" }
+      }
+    },
+    "Attendant": {
+      "title": "Attendant",
+      "description": "Support staff member",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sector": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Chat session",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string" },
+        "sector": { "type": "string" },
+        "status": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Users collection"
+    },
+    "/attendants/{attendantId}": {
+      "schema": "Attendant",
+      "description": "Attendants collection"
+    },
+    "/departments/{deptId}": {
+      "schema": {
+        "title": "Department",
+        "description": "Department entity",
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" }
+        }
+      },
+      "description": "Departments collection"
+    },
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Conversations collection"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages collection"
+    }
+  }
+}
